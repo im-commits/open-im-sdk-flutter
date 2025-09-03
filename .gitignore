@@ -2,3 +2,6 @@
 #/.packages
 #/.dart_tool
 #/example/ios/Podfile.lock
+
+# FVM Version Cache
+.fvm/

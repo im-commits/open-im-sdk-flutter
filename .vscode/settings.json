@@ -1,0 +1,19 @@
+{
+  "terminal.integrated.shellArgs.osx": [
+    "-c",
+    "alias flutter='fvm flutter' && alias dart='fvm dart' && exec $SHELL"
+  ],
+  "terminal.integrated.profiles.osx": {
+    "fvm-zsh": {
+      "path": "/bin/zsh",
+      "args": [
+        "-c",
+        "alias flutter='fvm flutter' && alias dart='fvm dart' && exec zsh"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "fvm-zsh",
+  "flutter.flutterPath": "fvm",
+  "dart.flutterSdkPath": ".fvm/versions/3.27.4",
+  "flutter.sdkPath": "fvm"
+}
