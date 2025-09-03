@@ -15,6 +15,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     OpenIM.iMManager.initSDK(
+        sdkAppID: '666666',
         platformID: 1,
         apiAddr: '',
         wsAddr: '',
