@@ -75,6 +75,14 @@ public class ConversationManager extends BaseManager {
         );
     }
 
+    public void markConversationMessageAsUnread(MethodCall methodCall, MethodChannel.Result result) {
+        Open_im_sdk.markConversationMessageAsUnread(
+                new OnBaseListener(result, methodCall),
+                value(methodCall, "operationID"),
+                value(methodCall, "conversationID")
+        );
+    }
+
     public void getTotalUnreadMsgCount(MethodCall methodCall, MethodChannel.Result result) {
         Open_im_sdk.getTotalUnreadMsgCount(
                 new OnBaseListener(result, methodCall),

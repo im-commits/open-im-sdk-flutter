@@ -19,6 +19,7 @@ public class ConversationManager: BaseServiceManager {
         self["hideAllConversations"] = hideAllConversations
         self["hideConversation"] = hideConversation
         self["markConversationMessageAsRead"] = markConversationMessageAsRead
+        self["markConversationMessageAsUnread"] = markConversationMessageAsUnread
         self["searchConversation"] = searchConversation
         self["setConversationDraft"] = setConversationDraft
         self["setConversationListener"] = setConversationListener
@@ -81,6 +82,10 @@ public class ConversationManager: BaseServiceManager {
 
     func markConversationMessageAsRead(methodCall: FlutterMethodCall, result: @escaping FlutterResult) {
         Open_im_sdkMarkConversationMessageAsRead(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[string: "conversationID"])
+    }
+
+    func markConversationMessageAsUnread(methodCall: FlutterMethodCall, result: @escaping FlutterResult) {
+        Open_im_sdkMarkConversationMessageAsUnread(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[string: "conversationID"])
     }
 
     func searchConversation(methodCall: FlutterMethodCall, result: @escaping FlutterResult) {
