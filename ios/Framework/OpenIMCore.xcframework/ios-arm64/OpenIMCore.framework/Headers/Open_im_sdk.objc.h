@@ -263,6 +263,11 @@ FOUNDATION_EXPORT void Open_im_sdkGetSubscribeUsersStatus(id<Open_im_sdk_callbac
 FOUNDATION_EXPORT void Open_im_sdkGetTotalUnreadMsgCount(id<Open_im_sdk_callbackBase> _Nullable callback, NSString* _Nullable operationID);
 
 /**
+ * GetUserRtcInfo obtains the user's RTC information.
+ */
+FOUNDATION_EXPORT void Open_im_sdkGetUserRtcInfo(id<Open_im_sdk_callbackBase> _Nullable callback, NSString* _Nullable operationID, NSString* _Nullable userID, NSString* _Nullable rtcType);
+
+/**
  * GetUserStatus Get the online status of users.
  */
 FOUNDATION_EXPORT void Open_im_sdkGetUserStatus(id<Open_im_sdk_callbackBase> _Nullable callback, NSString* _Nullable operationID, NSString* _Nullable userIDs);

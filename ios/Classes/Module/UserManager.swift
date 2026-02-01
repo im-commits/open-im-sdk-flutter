@@ -13,6 +13,7 @@ public class UserManager: BaseServiceManager {
         self["unsubscribeUsersStatus"] = unsubscribeUsersStatus
         self["getSubscribeUsersStatus"] = getSubscribeUsersStatus
         self["getUserStatus"] = getUserStatus
+        self["getUserRtcInfo"] = getUserRtcInfo
     }
 
     func setUserListener(methodCall: FlutterMethodCall, result: @escaping FlutterResult){
@@ -46,6 +47,10 @@ public class UserManager: BaseServiceManager {
 
     func getUserStatus(methodCall: FlutterMethodCall, result: @escaping FlutterResult){
         Open_im_sdkGetUserStatus(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[jsonString: "userIDs"])
+    }
+
+    func getUserRtcInfo(methodCall: FlutterMethodCall, result: @escaping FlutterResult){
+        Open_im_sdkGetUserRtcInfo(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[string: "userID"], methodCall[string: "rtcType"])
     }
 }
 

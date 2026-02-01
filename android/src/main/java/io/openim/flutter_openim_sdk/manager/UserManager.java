@@ -61,4 +61,12 @@ public class UserManager extends BaseManager {
                 value(methodCall, "operationID"),
                 jsonValue(methodCall, "userIDs"));
     }
+
+    public void getUserRtcInfo(MethodCall methodCall, MethodChannel.Result result) {
+        Open_im_sdk.getUserRtcInfo(
+                new OnBaseListener(result, methodCall),
+                value(methodCall, "operationID"),
+                value(methodCall, "userID"),
+                value(methodCall, "rtcType"));
+    }
 }

@@ -498,3 +498,33 @@ class GetFriendApplicationUnhandledCountReq {
     return 'GetSelfUnhandledApplyCountReq{time: $time}';
   }
 }
+
+class UserRtcInfo {
+  /// SDK App ID
+  int? sdkAppID;
+
+  /// User signature
+  String? userSig;
+
+  UserRtcInfo({
+    this.sdkAppID,
+    this.userSig,
+  });
+
+  UserRtcInfo.fromJson(Map<String, dynamic> json) {
+    sdkAppID = json['sdkAppID'];
+    userSig = json['userSig'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final data = Map<String, dynamic>();
+    data['sdkAppID'] = this.sdkAppID;
+    data['userSig'] = this.userSig;
+    return data;
+  }
+
+  @override
+  String toString() {
+    return 'UserRtcInfo{sdkAppID: $sdkAppID, userSig: $userSig}';
+  }
+}

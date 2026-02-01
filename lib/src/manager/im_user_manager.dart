@@ -114,6 +114,24 @@ class UserManager {
         .then((value) => Utils.toList(value, (map) => UserStatusInfo.fromJson(map)));
   }
 
+  /// Get user RTC information
+  /// [userID] User ID
+  /// [rtcType] RTC type
+  Future<UserRtcInfo> getUserRtcInfo({
+    required String userID,
+    required String rtcType,
+    String? operationID,
+  }) =>
+      _channel
+          .invokeMethod(
+              'getUserRtcInfo',
+              _buildParam({
+                'userID': userID,
+                'rtcType': rtcType,
+                'operationID': Utils.checkOperationID(operationID),
+              }))
+          .then((value) => Utils.toObj(value, (map) => UserRtcInfo.fromJson(map)));
+
   @Deprecated('Use [getUsersInfo] instead')
   Future<List<PublicUserInfo>> getUsersInfoWithCache(
     List<String> userIDs, {
