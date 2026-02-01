@@ -115,10 +115,8 @@ class UserManager {
   }
 
   /// Get user RTC information
-  /// [userID] User ID
   /// [rtcType] RTC type
   Future<UserRtcInfo> getUserRtcInfo({
-    required String userID,
     required String rtcType,
     String? operationID,
   }) =>
@@ -126,7 +124,6 @@ class UserManager {
           .invokeMethod(
               'getUserRtcInfo',
               _buildParam({
-                'userID': userID,
                 'rtcType': rtcType,
                 'operationID': Utils.checkOperationID(operationID),
               }))

@@ -66,7 +66,6 @@ public class UserManager extends BaseManager {
         Open_im_sdk.getUserRtcInfo(
                 new OnBaseListener(result, methodCall),
                 value(methodCall, "operationID"),
-                value(methodCall, "userID"),
                 value(methodCall, "rtcType"));
     }
 }

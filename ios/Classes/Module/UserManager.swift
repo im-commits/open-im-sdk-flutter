@@ -50,7 +50,7 @@ public class UserManager: BaseServiceManager {
     }
 
     func getUserRtcInfo(methodCall: FlutterMethodCall, result: @escaping FlutterResult){
-        Open_im_sdkGetUserRtcInfo(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[string: "userID"], methodCall[string: "rtcType"])
+        Open_im_sdkGetUserRtcInfo(BaseCallback(result: result), methodCall[string: "operationID"], methodCall[string: "rtcType"])
     }
 }
 
